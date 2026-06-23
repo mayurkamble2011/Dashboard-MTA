@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ideal_material_lookup_srv" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.Links" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="MaterialData" EntityType="ideal_material_lookup_srv.MaterialData"/>
+                <EntitySet Name="Materials" EntityType="ideal_material_lookup_srv.Materials"/>
+                <EntitySet Name="MaterialDataSalesOrg" EntityType="ideal_material_lookup_srv.MaterialDataSalesOrg"/>
+                <EntitySet Name="MasterMaterialGroup" EntityType="ideal_material_lookup_srv.MasterMaterialGroup"/>
+                <EntitySet Name="MasterSalesOrg" EntityType="ideal_material_lookup_srv.MasterSalesOrg"/>
+                <EntitySet Name="MasterTerritories" EntityType="ideal_material_lookup_srv.MasterTerritories"/>
+                <EntitySet Name="MasterBrands" EntityType="ideal_material_lookup_srv.MasterBrands"/>
+                <EntitySet Name="MasterMaterialStatus" EntityType="ideal_material_lookup_srv.MasterMaterialStatus"/>
+                <EntitySet Name="MaterialLookupVectorEmbedding" EntityType="ideal_material_lookup_srv.MaterialLookupVectorEmbedding"/>
+                <EntitySet Name="VH_MaterialData" EntityType="ideal_material_lookup_srv.VH_MaterialData"/>
+                <EntitySet Name="MasterUserSalesOrgDetail" EntityType="ideal_material_lookup_srv.MasterUserSalesOrgDetail"/>
+                <EntitySet Name="MasterIdealUserEntity" EntityType="ideal_material_lookup_srv.MasterIdealUserEntity"/>
+                <EntitySet Name="MasterDistributionChannel" EntityType="ideal_material_lookup_srv.MasterDistributionChannel"/>
+                <EntitySet Name="MasterUserDivisionDetail" EntityType="ideal_material_lookup_srv.MasterUserDivisionDetail"/>
+                <EntitySet Name="MasterUserSalesOfcDetail" EntityType="ideal_material_lookup_srv.MasterUserSalesOfcDetail"/>
+                <EntitySet Name="MasterUserTerritoriesDetail" EntityType="ideal_material_lookup_srv.MasterUserTerritoriesDetail"/>
+                <FunctionImport Name="syncMaterialVectors" ReturnType="Edm.String" m:HttpMethod="POST"/>
+                <FunctionImport Name="generateMaterialVectors" ReturnType="Edm.String" m:HttpMethod="POST"/>
+                <FunctionImport Name="searchMaterials" ReturnType="ideal_material_lookup_srv.SearchResponse" m:HttpMethod="POST">
+                    <Parameter Name="query" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="top" Type="Edm.Int32" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="checkServiceAvailability" ReturnType="Collection(Edm.String)" m:HttpMethod="GET">
+                    <Parameter Name="cloudSrv" Type="Edm.Boolean" Mode="In" Nullable="true"/>
+                    <Parameter Name="onPremiseSrv" Type="Edm.Boolean" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="checkMaintenanceStatus" ReturnType="ideal_material_lookup_srv.return_ideal_material_lookup_srv_checkMaintenanceStatus" m:HttpMethod="GET"/>
+                <AssociationSet Name="MaterialData_TO_SALESORG" Association="ideal_material_lookup_srv.MaterialData_TO_SALESORG">
+                    <End Role="MaterialData" EntitySet="MaterialData"/>
+                    <End Role="MaterialDataSalesOrg" EntitySet="MaterialDataSalesOrg"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialData_TO_MAT_STATUS" Association="ideal_material_lookup_srv.MaterialData_TO_MAT_STATUS">
+                    <End Role="MaterialData" EntitySet="MaterialData"/>
+                    <End Role="MasterMaterialStatus" EntitySet="MasterMaterialStatus"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialData_TO_SALES_ORG_DESC" Association="ideal_material_lookup_srv.MaterialData_TO_SALES_ORG_DESC">
+                    <End Role="MaterialData" EntitySet="MaterialData"/>
+                    <End Role="MasterUserSalesOrgDetail" EntitySet="MasterUserSalesOrgDetail"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialData_TO_COMPANY_CODE" Association="ideal_material_lookup_srv.MaterialData_TO_COMPANY_CODE">
+                    <End Role="MaterialData" EntitySet="MaterialData"/>
+                    <End Role="MasterIdealUserEntity" EntitySet="MasterIdealUserEntity"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialData_TO_DISTRIBUTION_CHANNEL" Association="ideal_material_lookup_srv.MaterialData_TO_DISTRIBUTION_CHANNEL">
+                    <End Role="MaterialData" EntitySet="MaterialData"/>
+                    <End Role="MasterDistributionChannel" EntitySet="MasterDistributionChannel"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialData_TO_DIVISION" Association="ideal_material_lookup_srv.MaterialData_TO_DIVISION">
+                    <End Role="MaterialData" EntitySet="MaterialData"/>
+                    <End Role="MasterUserDivisionDetail" EntitySet="MasterUserDivisionDetail"/>
+                </AssociationSet>
+                <AssociationSet Name="Materials_TO_SALESORG" Association="ideal_material_lookup_srv.Materials_TO_SALESORG">
+                    <End Role="Materials" EntitySet="Materials"/>
+                    <End Role="MaterialDataSalesOrg" EntitySet="MaterialDataSalesOrg"/>
+                </AssociationSet>
+                <AssociationSet Name="Materials_TO_MAT_STATUS" Association="ideal_material_lookup_srv.Materials_TO_MAT_STATUS">
+                    <End Role="Materials" EntitySet="Materials"/>
+                    <End Role="MasterMaterialStatus" EntitySet="MasterMaterialStatus"/>
+                </AssociationSet>
+                <AssociationSet Name="MasterTerritories_TO_SALES_ORG" Association="ideal_material_lookup_srv.MasterTerritories_TO_SALES_ORG">
+                    <End Role="MasterTerritories" EntitySet="MasterTerritories"/>
+                    <End Role="MasterSalesOrg" EntitySet="MasterSalesOrg"/>
+                </AssociationSet>
+                <AssociationSet Name="MasterUserSalesOfcDetail_TO_SALES_ORG" Association="ideal_material_lookup_srv.MasterUserSalesOfcDetail_TO_SALES_ORG">
+                    <End Role="MasterUserSalesOfcDetail" EntitySet="MasterUserSalesOfcDetail"/>
+                    <End Role="MasterSalesOrg" EntitySet="MasterSalesOrg"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="MaterialData">
+                <Key>
+                    <PropertyRef Name="MATERIAL_NO"/>
+                </Key>
+                <Property Name="MATERIAL_NO" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="MATERIAL_STATUS" Type="Edm.String" MaxLength="5"/>
+                <Property Name="STATUS" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ZZBASE_MODEL" Type="Edm.String" MaxLength="40"/>
+                <Property Name="ZZMODEL_DESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="DESTINATION" Type="Edm.String" MaxLength="40"/>
+                <Property Name="STANDARD_PRICE" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="MATERIAL_DESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="CREATION_DATE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="LAST_UPDATE_DATE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="MATERIAL_GROUP" Type="Edm.String" MaxLength="18"/>
+                <Property Name="MATERIAL_TYPE" Type="Edm.String" MaxLength="18"/>
+                <Property Name="DIVISION" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PLANT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DIST_CHANNEL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PRAT1" Type="Edm.String" MaxLength="5"/>
+                <Property Name="PRAT2" Type="Edm.String" MaxLength="5"/>
+                <NavigationProperty Name="TO_SALESORG" Relationship="ideal_material_lookup_srv.MaterialData_TO_SALESORG" FromRole="MaterialData" ToRole="MaterialDataSalesOrg"/>
+                <NavigationProperty Name="TO_MAT_STATUS" Relationship="ideal_material_lookup_srv.MaterialData_TO_MAT_STATUS" FromRole="MaterialData" ToRole="MasterMaterialStatus"/>
+                <NavigationProperty Name="TO_SALES_ORG_DESC" Relationship="ideal_material_lookup_srv.MaterialData_TO_SALES_ORG_DESC" FromRole="MaterialData" ToRole="MasterUserSalesOrgDetail"/>
+                <NavigationProperty Name="TO_COMPANY_CODE" Relationship="ideal_material_lookup_srv.MaterialData_TO_COMPANY_CODE" FromRole="MaterialData" ToRole="MasterIdealUserEntity"/>
+                <NavigationProperty Name="TO_DISTRIBUTION_CHANNEL" Relationship="ideal_material_lookup_srv.MaterialData_TO_DISTRIBUTION_CHANNEL" FromRole="MaterialData" ToRole="MasterDistributionChannel"/>
+                <NavigationProperty Name="TO_DIVISION" Relationship="ideal_material_lookup_srv.MaterialData_TO_DIVISION" FromRole="MaterialData" ToRole="MasterUserDivisionDetail"/>
+            </EntityType>
+            <EntityType Name="Materials">
+                <Key>
+                    <PropertyRef Name="MATNR"/>
+                </Key>
+                <Property Name="MATNR" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="MSTAE" Type="Edm.String" MaxLength="5"/>
+                <Property Name="MSTAV" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ZZBASE_MODEL" Type="Edm.String" MaxLength="40"/>
+                <Property Name="ZZMODEL_DESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="DESTINATION" Type="Edm.String" MaxLength="40"/>
+                <Property Name="MAKTX" Type="Edm.String" MaxLength="500"/>
+                <Property Name="CREATION_DATE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="LAST_UPDATE_DATE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="MATKL" Type="Edm.String" MaxLength="18"/>
+                <Property Name="MTART" Type="Edm.String" MaxLength="18"/>
+                <Property Name="SPART" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PLANT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="STANDARD_PRICE" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <NavigationProperty Name="TO_SALESORG" Relationship="ideal_material_lookup_srv.Materials_TO_SALESORG" FromRole="Materials" ToRole="MaterialDataSalesOrg"/>
+                <NavigationProperty Name="TO_MAT_STATUS" Relationship="ideal_material_lookup_srv.Materials_TO_MAT_STATUS" FromRole="Materials" ToRole="MasterMaterialStatus"/>
+            </EntityType>
+            <EntityType Name="MaterialDataSalesOrg">
+                <Key>
+                    <PropertyRef Name="MATNR"/>
+                    <PropertyRef Name="VKORG"/>
+                    <PropertyRef Name="VTWEG"/>
+                </Key>
+                <Property Name="MATNR" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="VKORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VTWEG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PRAT1" Type="Edm.String" MaxLength="5"/>
+                <Property Name="PRAT2" Type="Edm.String" MaxLength="5"/>
+            </EntityType>
+            <EntityType Name="MasterMaterialGroup">
+                <Key>
+                    <PropertyRef Name="MATKL"/>
+                </Key>
+                <Property Name="MATKL" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="WGBEZ" Type="Edm.String" MaxLength="200"/>
+                <Property Name="WGBEZ60" Type="Edm.String" MaxLength="200"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+            </EntityType>
+            <EntityType Name="MasterSalesOrg">
+                <Key>
+                    <PropertyRef Name="VKORG"/>
+                </Key>
+                <Property Name="VKORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VTEXT" Type="Edm.String" MaxLength="200"/>
+            </EntityType>
+            <EntityType Name="MasterTerritories">
+                <Key>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="COUNTRY"/>
+                    <PropertyRef Name="REGION"/>
+                    <PropertyRef Name="TERRITORY_CODE"/>
+                </Key>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="REGION" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="TERRITORY_CODE" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="TERRITORY_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <NavigationProperty Name="TO_SALES_ORG" Relationship="ideal_material_lookup_srv.MasterTerritories_TO_SALES_ORG" FromRole="MasterTerritories" ToRole="MasterSalesOrg"/>
+            </EntityType>
+            <EntityType Name="MasterBrands">
+                <Key>
+                    <PropertyRef Name="SPART"/>
+                </Key>
+                <Property Name="SPART" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VTEXT" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+            </EntityType>
+            <EntityType Name="MasterMaterialStatus">
+                <Key>
+                    <PropertyRef Name="CODE"/>
+                </Key>
+                <Property Name="CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="DESC" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="MaterialLookupVectorEmbedding">
+                <Key>
+                    <PropertyRef Name="MATERIAL_NO"/>
+                </Key>
+                <Property Name="MATERIAL_NO" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="COMBINED_TEXT" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="VH_MaterialData">
+                <Key>
+                    <PropertyRef Name="MATERIAL_NO"/>
+                </Key>
+                <Property Name="MATERIAL_NO" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="MATERIAL_DESC" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityType Name="MasterUserSalesOrgDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="SALES_ORG_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="SALES_ORG_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="SALES_ORG_DESC" Type="Edm.String" MaxLength="150"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="SalesOrg" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="MasterIdealUserEntity">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="USER_ROLE"/>
+                    <PropertyRef Name="ENTITY_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="USER_ROLE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="ENTITY_DESC" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="MasterDistributionChannel">
+                <Key>
+                    <PropertyRef Name="CODE"/>
+                    <PropertyRef Name="DESC"/>
+                </Key>
+                <Property Name="CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="DESC" Type="Edm.String" MaxLength="100" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="MasterUserDivisionDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="DIVISION_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="DIVISION_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="DIVISION_DESC" Type="Edm.String" MaxLength="150"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Division" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="MasterUserSalesOfcDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="SALES_ORG_CODE"/>
+                    <PropertyRef Name="DIV_CODE"/>
+                    <PropertyRef Name="SALES_OFC_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="SALES_ORG_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="DIST_CHANNEL_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DIV_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_OFC_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="SALES_OFC_DESC" Type="Edm.String" MaxLength="150"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <NavigationProperty Name="TO_SALES_ORG" Relationship="ideal_material_lookup_srv.MasterUserSalesOfcDetail_TO_SALES_ORG" FromRole="MasterUserSalesOfcDetail" ToRole="MasterSalesOrg"/>
+                <Property Name="SalesOfc" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="MasterUserTerritoriesDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="COUNTRY"/>
+                    <PropertyRef Name="REGION"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="REGION" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="TERRITORIES_CODE" Type="Edm.String" MaxLength="100"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="TERRITORIES_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Territories" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="MaterialSearchResult">
+                <Property Name="MATERIAL_NO" Type="Edm.String"/>
+                <Property Name="MATERIAL_DESC" Type="Edm.String"/>
+                <Property Name="MATERIAL_STATUS" Type="Edm.String"/>
+                <Property Name="STATUS" Type="Edm.String"/>
+                <Property Name="STANDARD_PRICE" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="ZZBASE_MODEL" Type="Edm.String"/>
+                <Property Name="ZZMODEL_DESC" Type="Edm.String"/>
+                <Property Name="MATERIAL_TYPE" Type="Edm.String"/>
+                <Property Name="MATERIAL_GROUP" Type="Edm.String"/>
+                <Property Name="PLANT" Type="Edm.String"/>
+                <Property Name="SALES_ORG" Type="Edm.String"/>
+                <Property Name="DIST_CHANNEL" Type="Edm.String"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String"/>
+                <Property Name="PRAT1" Type="Edm.String"/>
+                <Property Name="PRAT2" Type="Edm.String"/>
+                <Property Name="SCORE" Type="Edm.Decimal" Precision="10" Scale="6"/>
+            </ComplexType>
+            <ComplexType Name="SearchResponse">
+                <Property Name="results" Type="Collection(ideal_material_lookup_srv.MaterialSearchResult)" Nullable="true"/>
+                <Property Name="count" Type="Edm.Int32"/>
+                <Property Name="query" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="return_ideal_material_lookup_srv_checkMaintenanceStatus">
+                <Property Name="MAINTENANCE_ID" Type="Edm.Guid"/>
+                <Property Name="TITLE" Type="Edm.String"/>
+                <Property Name="DESCRIPTION" Type="Edm.String"/>
+                <Property Name="IS_ACTIVE" Type="Edm.Boolean"/>
+                <Property Name="START_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="END_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="ITEMS" Type="Edm.String"/>
+            </ComplexType>
+            <Association Name="MaterialData_TO_SALESORG">
+                <End Role="MaterialData" Type="ideal_material_lookup_srv.MaterialData" Multiplicity="*"/>
+                <End Role="MaterialDataSalesOrg" Type="ideal_material_lookup_srv.MaterialDataSalesOrg" Multiplicity="*"/>
+            </Association>
+            <Association Name="MaterialData_TO_MAT_STATUS">
+                <End Role="MaterialData" Type="ideal_material_lookup_srv.MaterialData" Multiplicity="*"/>
+                <End Role="MasterMaterialStatus" Type="ideal_material_lookup_srv.MasterMaterialStatus" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="MasterMaterialStatus">
+                        <PropertyRef Name="CODE"/>
+                    </Principal>
+                    <Dependent Role="MaterialData">
+                        <PropertyRef Name="STATUS"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="MaterialData_TO_SALES_ORG_DESC">
+                <End Role="MaterialData" Type="ideal_material_lookup_srv.MaterialData" Multiplicity="*"/>
+                <End Role="MasterUserSalesOrgDetail" Type="ideal_material_lookup_srv.MasterUserSalesOrgDetail" Multiplicity="0..1"/>
+            </Association>
+            <Association Name="MaterialData_TO_COMPANY_CODE">
+                <End Role="MaterialData" Type="ideal_material_lookup_srv.MaterialData" Multiplicity="*"/>
+                <End Role="MasterIdealUserEntity" Type="ideal_material_lookup_srv.MasterIdealUserEntity" Multiplicity="0..1"/>
+            </Association>
+            <Association Name="MaterialData_TO_DISTRIBUTION_CHANNEL">
+                <End Role="MaterialData" Type="ideal_material_lookup_srv.MaterialData" Multiplicity="*"/>
+                <End Role="MasterDistributionChannel" Type="ideal_material_lookup_srv.MasterDistributionChannel" Multiplicity="0..1"/>
+            </Association>
+            <Association Name="MaterialData_TO_DIVISION">
+                <End Role="MaterialData" Type="ideal_material_lookup_srv.MaterialData" Multiplicity="*"/>
+                <End Role="MasterUserDivisionDetail" Type="ideal_material_lookup_srv.MasterUserDivisionDetail" Multiplicity="0..1"/>
+            </Association>
+            <Association Name="Materials_TO_SALESORG">
+                <End Role="Materials" Type="ideal_material_lookup_srv.Materials" Multiplicity="*"/>
+                <End Role="MaterialDataSalesOrg" Type="ideal_material_lookup_srv.MaterialDataSalesOrg" Multiplicity="*"/>
+            </Association>
+            <Association Name="Materials_TO_MAT_STATUS">
+                <End Role="Materials" Type="ideal_material_lookup_srv.Materials" Multiplicity="*"/>
+                <End Role="MasterMaterialStatus" Type="ideal_material_lookup_srv.MasterMaterialStatus" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="MasterMaterialStatus">
+                        <PropertyRef Name="CODE"/>
+                    </Principal>
+                    <Dependent Role="Materials">
+                        <PropertyRef Name="MSTAV"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="MasterTerritories_TO_SALES_ORG">
+                <End Role="MasterTerritories" Type="ideal_material_lookup_srv.MasterTerritories" Multiplicity="*"/>
+                <End Role="MasterSalesOrg" Type="ideal_material_lookup_srv.MasterSalesOrg" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="MasterSalesOrg">
+                        <PropertyRef Name="VKORG"/>
+                    </Principal>
+                    <Dependent Role="MasterTerritories">
+                        <PropertyRef Name="SALES_ORG"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="MasterUserSalesOfcDetail_TO_SALES_ORG">
+                <End Role="MasterUserSalesOfcDetail" Type="ideal_material_lookup_srv.MasterUserSalesOfcDetail" Multiplicity="*"/>
+                <End Role="MasterSalesOrg" Type="ideal_material_lookup_srv.MasterSalesOrg" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="MasterSalesOrg">
+                        <PropertyRef Name="VKORG"/>
+                    </Principal>
+                    <Dependent Role="MasterUserSalesOfcDetail">
+                        <PropertyRef Name="SALES_ORG_CODE"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/MATERIAL_NO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Material"/>
+                        <PropertyValue Property="CollectionPath" String="VH_MaterialData"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="MATERIAL_NO"/>
+                                    <PropertyValue Property="ValueListProperty" String="MATERIAL_NO"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterOut">
+                                    <PropertyValue Property="ValueListProperty" String="MATERIAL_DESC"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="ValueListProperty" String="MATERIAL_DESC"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Material No."/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/MATERIAL_STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Status"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Status"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/ZZBASE_MODEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Base Model"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/ZZMODEL_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Model Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/DESTINATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Destination"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/STANDARD_PRICE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Standard price"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/MATERIAL_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/CREATION_DATE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Creation Date"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/LAST_UPDATE_DATE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Last Update Date"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/MATERIAL_GROUP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Group"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/MATERIAL_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Type"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/DIVISION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Division"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/PLANT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Plant"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/SALES_ORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Sales Organization"/>
+                        <PropertyValue Property="CollectionPath" String="MasterUserSalesOrgDetail"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SALES_ORG"/>
+                                    <PropertyValue Property="ValueListProperty" String="SALES_ORG_CODE"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterOut">
+                                    <PropertyValue Property="ValueListProperty" String="SALES_ORG_DESC"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="ValueListProperty" String="SALES_ORG_DESC"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Sales Organization"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/DIST_CHANNEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Distribution Channel"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/PRAT1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Pricing Attribute 1"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialData/PRAT2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Pricing Attribute 2"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/MATNR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Number"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/MSTAE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Status"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/MSTAV" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Status"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/ZZBASE_MODEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Base Model"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/ZZMODEL_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Model Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/DESTINATION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Destination"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/MAKTX" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/MATKL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Group"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/MTART" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Type"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/SPART" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Division"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/PLANT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Plant"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.Materials/STANDARD_PRICE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Standard Price"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialDataSalesOrg/MATNR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Number"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialDataSalesOrg/VKORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Sales Organization"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialDataSalesOrg/VTWEG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Distribution Channel"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MaterialDataSalesOrg/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterSalesOrg/VKORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterSalesOrg/VTEXT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.VH_MaterialData/MATERIAL_NO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material No."/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.VH_MaterialData/MATERIAL_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Material Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOrgDetail/USER_ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="User ID"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOrgDetail/SALES_ORG_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Sales Organization Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOrgDetail/EMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOrgDetail/SALES_ORG_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Sales Organization Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOrgDetail/LANG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Language Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOrgDetail/SalesOrg" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterIdealUserEntity/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterIdealUserEntity/ENTITY_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Company Name"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterDistributionChannel/CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Distribution Channel Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterDistributionChannel/DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Distribution Channel"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserDivisionDetail/USER_ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="User ID"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserDivisionDetail/DIVISION_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Division"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserDivisionDetail/EMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserDivisionDetail/DIVISION_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Division Desc"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserDivisionDetail/Division" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/USER_ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="User ID"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/SALES_ORG_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Sales Organization Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/DIST_CHANNEL_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Dist Channel Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/DIV_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Division Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/SALES_OFC_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Sales Office Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/EMAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/SALES_OFC_DESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Sales Office Description"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/LANG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Language Code"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserSalesOfcDetail/SalesOfc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_material_lookup_srv.MasterUserTerritoriesDetail/Territories" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,418 @@
+<mvc:View
+    controllerName="com.ibs.ideal.appidealcustomerlookupnew.controller.DetailPage"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:mvc="sap.ui.core.mvc"
+    height="100%"
+>
+    <m:Page
+        id="page1"
+        title="{i18n>title}"
+        showHeader="false"
+    >
+        <ObjectPageLayout
+            id="ObjectPageLayout"
+            showTitleInHeaderContent="true"
+            headerContentPinned="true"
+            upperCaseAnchorBar="false"
+        >
+            <headerTitle>
+                <ObjectPageDynamicHeaderTitle>
+                    <heading>
+                        <m:Title text="{CUSTOMER_DESC} ({CUSTOMER_NO})" />
+                    </heading>
+                    <!-- <expandedContent>
+                        <m:Text text="{KUNNR} - {NAME1}" />
+                    </expandedContent> -->
+                    <actions>
+                        <m:Button
+                            icon="sap-icon://full-screen"
+                            press="_onFullScreenPress"
+                            visible="{= ${appView>/layout} !== 'MidColumnFullScreen'}"
+                        />
+                        <m:Button
+                            icon="sap-icon://exit-full-screen"
+                            press="_onExitFullScreenPress"
+                            visible="{= ${appView>/layout} === 'MidColumnFullScreen'}"
+                        />
+                        <m:Button
+                            icon="sap-icon://decline"
+                            press="_onNavBack"
+                            visible="true"
+                        />
+                    </actions>
+                </ObjectPageDynamicHeaderTitle>
+            </headerTitle>
+            <headerContent>
+                <m:FlexBox
+                    wrap="Wrap"
+                    fitContainer="true"
+                >
+                    <m:VBox class="sapUiSmallMarginEnd">
+                        <m:Avatar
+                            class="sapUiTinyMarginEnd"
+                            displayShape="Square"
+                            displaySize="XL"
+                            src="sap-icon://customer"
+                        />
+                    </m:VBox>
+                    <m:VBox class="sapUiLargeMarginEnd">
+                        <m:Label
+                            text="{i18n>COUNTRY}"
+                            design="Bold"
+                        />
+                        <m:Text
+                            text="{
+        parts:[
+            {path:'TO_COUNTRY/LANDX'},
+            {path:'TO_COUNTRY/LAND1'}
+        ],
+        formatter:'.formatter.formatCodeDesc'
+    }"
+                        />
+                    </m:VBox>
+                    <m:VBox class="sapUiLargeMarginEnd">
+                        <m:Label
+                            text="{i18n>CITY}"
+                            design="Bold"
+                        />
+                        <m:Text text="{CITY}" />
+                    </m:VBox>
+                    <!-- <m:VBox class="sapUiLargeMarginEnd">
+                        <m:Label
+                            text="{i18n>SALESORG}"
+                            design="Bold"
+                        />
+                        <m:Text text="{SALES_ORG}" />
+                    </m:VBox>
+                     <m:VBox class="sapUiLargeMarginEnd">
+                        <m:Label
+                            text="Entity Code"
+                            design="Bold"
+                        />
+                        <m:Text text="{ENTITY_CODE}" />
+                    </m:VBox> -->
+                </m:FlexBox>
+            </headerContent>
+            <sections>
+                <ObjectPageSection
+                    titleUppercase="true"
+                    title="Customer Information"
+                >
+                    <subSections>
+                        <ObjectPageSubSection>
+                            <blocks>
+                                <m:VBox class="sapUiSmallMargin">
+                                    <f:SimpleForm
+                                        editable="false"
+                                        layout="ColumnLayout"
+                                        columnsM="2"
+                                        columnsL="3"
+                                        columnsXL="4"
+                                    >
+                                        <f:content>
+                                            <!-- <m:Label
+                                                text="{i18n>CUSTOMERCODE}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'CUSTOMER_NO', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>CUSTOMERNAME}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'CUSTOMER_DESC', formatter:'.formatter.formatBlankToNA'}"
+                                            /> -->
+
+                                            <m:Label
+                                                text="{i18n>DIVISION}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_DIVISION/DIVISION_DESC','TO_DIVISION/DIVISION_CODE'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>DIST_CHAN}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_DISTRIBUTION_CHANNEL/DESC','TO_DISTRIBUTION_CHANNEL/CODE'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>CUSTOMERGROUP}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'CUSTOMER_GRP', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>CUSTOMERPRICEGROUP}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'KDGRP_DESC', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>SALESORG}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_SALES_ORG_DESC/SALES_ORG_DESC','TO_SALES_ORG_DESC/SALES_ORG_CODE'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>ENTITY}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_COMPANY_CODE/ENTITY_DESC','TO_COMPANY_CODE/ENTITY_CODE'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>TERRITORY}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_TERRITORIES/TERRITORIES_DESC','TO_TERRITORIES/TERRITORIES_CODE'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </m:VBox>
+                            </blocks>
+                        </ObjectPageSubSection>
+                    </subSections>
+                </ObjectPageSection>
+                <ObjectPageSection
+                    titleUppercase="true"
+                    title="Contact Details"
+                >
+                    <subSections>
+                        <ObjectPageSubSection>
+                            <blocks>
+                                <m:VBox>
+                                    <f:SimpleForm
+                                        editable="false"
+                                        layout="ColumnLayout"
+                                        columnsM="2"
+                                        columnsL="3"
+                                        columnsXL="4"
+                                    >
+                                        <f:content>
+                                            <m:Label
+                                                text="{i18n>STREET}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'STREET', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>CITY}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'CITY', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="District"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'DISTRICT', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>REGION}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_REGION/BEZEI','TO_REGION/BLAND'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>POSTALCODE}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'POSTAL_CODE', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>COUNTRY}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['TO_COUNTRY/LANDX','TO_COUNTRY/LAND1'], formatter:'.formatter.formatCodeDesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>PHONE}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'PHONE', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>EMAIL}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'EMAIL', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </m:VBox>
+                            </blocks>
+                        </ObjectPageSubSection>
+                    </subSections>
+                </ObjectPageSection>
+
+                <!-- <ObjectPageSection
+                    titleUppercase="true"
+                    title="Sales Organizational Details"
+                >
+                    <subSections>
+                        <ObjectPageSubSection>
+                            <blocks>
+                                <m:VBox>
+                                    <f:SimpleForm
+                                        editable="false"
+                                        layout="ColumnLayout"
+                                        columnsM="2"
+                                        columnsL="3"
+                                        columnsXL="4"
+                                    >
+                                        <f:content>
+                                            <m:Label
+                                                text="{i18n>SALESORG}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'SALES_ORG', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>DIST_CHAN}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'DIST_CHAN', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>DIVISION}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'DIVISION', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>SALESOFFICE}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'SALES_OFC', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="Territory"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'TERRITORY', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </m:VBox>
+                            </blocks>
+                        </ObjectPageSubSection>
+                    </subSections>
+                </ObjectPageSection>
+                <ObjectPageSection
+                    titleUppercase="true"
+                    title="Payment Details"
+                >
+                    <subSections>
+                        <ObjectPageSubSection>
+                            <blocks>
+                                <m:VBox>
+                                    <f:SimpleForm
+                                        editable="false"
+                                        layout="ColumnLayout"
+                                        columnsM="2"
+                                        columnsL="3"
+                                        columnsXL="4"
+                                    >
+                                        <f:content>
+                                            <m:Label
+                                                text="{i18n>INCOTERM1}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'INCOTERM1', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>INCOTERM2}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'INCOTERM2', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>PAYMENTTERM}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{parts:['PAYMENT_TERM','PAYMENT_TERM_DESC'], formatter:'.formatter.formatcodedesc'}"
+                                            />
+
+                                            <m:Label
+                                                text="{i18n>CURRENCY}"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'CURRENCY', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="Valid From"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'FROM_DATE', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+
+                                            <m:Label
+                                                text="Valid To"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path:'TO_DATE', formatter:'.formatter.formatBlankToNA'}"
+                                            />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </m:VBox>
+                            </blocks>
+                        </ObjectPageSubSection>
+                    </subSections>
+                </ObjectPageSection> -->
+            </sections>
+        </ObjectPageLayout>
+    </m:Page>
+</mvc:View>

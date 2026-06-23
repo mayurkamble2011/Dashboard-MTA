@@ -1,0 +1,30 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="com.ibs.ideal.appidealcustomerlookupnew.controller.ServiceMsg"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+>
+    <App>
+        <pages>
+            <Page
+                title=""
+                showHeader="false"
+            >
+                <content>
+                    <!-- <MessagePage text="You can't access the application right now" icon="sap-icon://message-warning"
+                        description="Required services failed to load."/> -->
+                    <IllustratedMessage
+                        enableVerticalResponsiveness="true"
+                        illustrationType="sapIllus-UnableToLoad"
+                        title="Service is unavailable"
+                    >
+                        <!-- <additionalContent>
+						<Button text="Add Activity" />
+					</additionalContent> -->
+                    </IllustratedMessage>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

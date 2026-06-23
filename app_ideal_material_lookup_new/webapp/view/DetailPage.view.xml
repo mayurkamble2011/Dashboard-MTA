@@ -1,0 +1,245 @@
+<mvc:View xmlns="sap.uxap" xmlns:m="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc" controllerName="com.ibs.ideal.appidealmateriallookupnew.controller.DetailPage" height="100%">
+<m:Page id="page1" title="{i18n>title}" showHeader="false">
+<ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" headerContentPinned="true" upperCaseAnchorBar="false">
+<headerTitle>
+<ObjectPageDynamicHeaderTitle>
+<heading>
+<m:Title text="Material: {MATERIAL_NO}"/>
+</heading>
+<!-- <expandedContent>
+<m:Title text="Material: {MATERIAL_NO}"/>
+</expandedContent> -->
+<actions>
+<m:Button icon="sap-icon://full-screen" press="_onFullScreenPress" visible="{= ${appView>/layout} !== 'MidColumnFullScreen'}"/>
+<m:Button icon="sap-icon://exit-full-screen" press="_onExitFullScreenPress" visible="{= ${appView>/layout} === 'MidColumnFullScreen'}"/>
+<m:Button icon="sap-icon://decline" press="_onNavBack" visible="true"/>
+</actions>
+</ObjectPageDynamicHeaderTitle>
+</headerTitle>
+<headerContent>
+<m:FlexBox wrap="Wrap" fitContainer="true">
+<m:VBox class="sapUiSmallMarginEnd">
+<m:Avatar class="sapUiTinyMarginEnd" displayShape="Square" displaySize="L"/>
+</m:VBox>
+<!-- <m:VBox class="sapUiLargeMarginEnd">
+<m:Label text="{i18n>MaterialStatus}" design="Bold"/>
+<m:Text text="{MATERIAL_DESC}"/>
+</m:VBox> -->
+<m:VBox class="sapUiLargeMarginEnd">
+<m:Label text="{i18n>CreatedOn}" design="Bold"/>
+<m:ObjectStatus text="{path:'CREATION_DATE',formatter: '.formatter.formatDateNew'}" icon="sap-icon://date-time" state="Information" class="sapMObjectStatusLarge"/>
+</m:VBox>
+<m:VBox class="sapUiLargeMarginEnd">
+<m:Label text="{i18n>LastUpdatedOn}" design="Bold"/>
+<m:ObjectStatus text="{path:'LAST_UPDATE_DATE',formatter: '.formatter.formatDateNew'}" icon="sap-icon://date-time" state="Information" class="sapMObjectStatusLarge"/>
+</m:VBox>
+
+<m:VBox class="sapUiLargeMarginEnd">
+<m:Label text="Status" design="Bold"/>
+<m:ObjectStatus state="{path:'TO_MAT_STATUS/CODE',formatter:'.formatter.formatStatusType'}" text="{TO_MAT_STATUS/DESC}" inverted="false" class="sapMObjectStatusLarge"/>
+</m:VBox>
+
+
+</m:FlexBox>
+</headerContent>
+<sections>
+<ObjectPageSection titleUppercase="false" title="General Information">
+<subSections>
+<ObjectPageSubSection>
+<blocks>
+<m:VBox class="sapUiSmallMargin">
+<f:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="4" columnsXL="4">
+<f:content>
+
+
+<!-- <m:Label text="{i18n>ProductHierarchy}" design="Bold"/>
+<m:Text text="{parts:['PRODUCT_HIERARCHY_DESC', 'PRDHA'],formatter:'.formatter.formatcodedesc'}"/> -->
+
+<!-- <m:Label text="{i18n>BaseModel}" design="Bold"/>
+<m:Text text="{path:'ZZBASE_MODEL',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>ModelDescription}" design="Bold"/>
+<m:Text text="{path:'ZZMODEL_DESC',formatter:'.formatter.formatBlankToNA'}"/> -->
+
+
+
+<m:Label text="{i18n>SalesOrganization}" design="Bold"/>
+<m:Text text="{parts:['TO_SALES_ORG_DESC/SALES_ORG_CODE', 'TO_SALES_ORG_DESC/SALES_ORG_DESC'],formatter:'.formatter.formatcodedesc'}"/>
+
+
+<m:Label text="Distribution Channel" design="Bold"/>
+<m:Text text="{parts:['TO_DISTRIBUTION_CHANNEL/CODE', 'TO_DISTRIBUTION_CHANNEL/DESC'],formatter:'.formatter.formatcodedesc'}"/>
+
+
+
+<!-- 
+<m:Label text="{i18n>MaterialType}" design="Bold"/>
+<m:Text text="{parts:['MATERIAL_TYPE_DESC', 'MTART'],formatter:'.formatter.formatcodedesc'}"/> -->
+
+
+<!-- <m:Label text="{i18n>ModelFamily}" design="Bold"/>
+<m:Text text="{path:'ZZFORECAST_FAM',formatter:'.formatter.formatBlankToNA'}"/> -->
+
+
+
+<m:Label text="Division" design="Bold"/>
+<m:Text text="{parts:['TO_DIVISION/DIVISION_CODE', 'TO_DIVISION/DIVISION_DESC'],formatter:'.formatter.formatcodedesc'}"/>
+
+<!-- <m:Label text="{i18n>MaterialGroup1}" design="Bold"/>
+<m:Text text="{parts:['MATERIAL_GROUP1_DESC', 'MVGR1'],formatter:'.formatter.formatcodedesc'}"/>
+<m:Label text="{i18n>MaterialGroup2}" design="Bold"/>
+<m:Text text="{parts:['MATERIAL_GROUP2_DESC', 'MVGR2'],formatter:'.formatter.formatcodedesc'}"/>
+<m:Label text="{i18n>MaterialGroup3}" design="Bold"/>
+<m:Text text="{parts:['MATERIAL_GROUP3_DESC', 'MVGR3'],formatter:'.formatter.formatcodedesc'}"/>
+<m:Label text="{i18n>MaterialGroup4}" design="Bold"/>
+<m:Text text="{parts:['MATERIAL_GROUP4_DESC', 'MVGR4'],formatter:'.formatter.formatcodedesc'}"/>
+<m:Label text="{i18n>MaterialGroup5}" design="Bold"/>
+<m:Text text="{path:'MVGR5',formatter:'.formatter.formatBlankToNA'}"/> -->
+
+
+<!-- <m:Label text="{i18n>Product1}" design="Bold"/>
+<m:Text text="{path:'PRAT1',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product2}" design="Bold"/>
+<m:Text text="{path:'PRAT2',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product3}" design="Bold"/>
+<m:Text text="{path:'PRAT3',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product4}" design="Bold"/>
+<m:Text text="{path:'PRAT4',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product5}" design="Bold"/>
+<m:Text text="{path:'PRAT5',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product6}" design="Bold"/>
+<m:Text text="{path:'PRAT6',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product7}" design="Bold"/>
+<m:Text text="{path:'PRAT7',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product8}" design="Bold"/>
+<m:Text text="{path:'PRAT8',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product9}" design="Bold"/>
+<m:Text text="{path:'PRAT9',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Product10}" design="Bold"/> -->
+
+<!-- <m:Text text="{path:'PRATA',formatter:'.formatter.formatBlankToNA'}"/> -->
+
+
+<m:Label text="Company" design="Bold"/>
+<m:Text text="{parts:['TO_COMPANY_CODE/ENTITY_CODE', 'TO_COMPANY_CODE/ENTITY_DESC'],formatter:'.formatter.formatcodedesc'}"/>
+
+
+<!-- <m:Label text="{i18n>Destination}" design="Bold"/>
+<m:Text text="{path:'DESTINATION',formatter:'.formatter.formatBlankToNA'}"/> -->
+
+<!-- <m:Label text="Material Type" design="Bold"/>
+<m:Text text="{MATERIAL_TYPE}"/>
+
+<m:Label text="Material Group" design="Bold"/>
+<m:Text text="{MATERIAL_GROUP}"/> -->
+
+
+<!-- 
+<m:Label text="{i18n>ShowonPortal}" design="Bold"/>
+<m:CheckBox editable="false" selected="{ path: 'PRAT1', formatter: '.formatter.formatCheckbox' }"/> -->
+
+
+
+
+</f:content>
+</f:SimpleForm>
+</m:VBox>
+</blocks>
+</ObjectPageSubSection>
+</subSections>
+</ObjectPageSection>
+
+
+
+
+<ObjectPageSection titleUppercase="false" title="Material Details">
+<subSections>
+<ObjectPageSubSection>
+<blocks>
+<m:VBox class="sapUiSmallMargin">
+<f:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="4" columnsXL="4">
+<f:content>
+<m:Label text="Material" design="Bold"/>
+<m:Text text="{MATERIAL_DESC} ({MATERIAL_NO})"/>
+
+
+
+<m:Label text="Material Type" design="Bold"/>
+<m:Text text="{MATERIAL_TYPE}"/>
+
+<m:Label text="Material Group" design="Bold"/>
+<m:Text text="{MATERIAL_GROUP}"/>
+
+<m:Label text="Material Status" design="Bold"/>
+<m:Text text="{MATERIAL_STATUS}"/>
+
+<!-- <m:Label text="Status" design="Bold"/>
+<m:ObjectStatus state="{path:'TO_MAT_STATUS/CODE',formatter:'.formatter.formatStatusType'}" text="{TO_MAT_STATUS/DESC}" inverted="false" class="sapMObjectStatusLarge"/> -->
+
+<!-- <m:Label text="Material" design="Bold"/>
+<m:Text text="{MATERIAL_DESC} ({MATERIAL_NO})"/>
+ -->
+
+</f:content>
+</f:SimpleForm>
+</m:VBox>
+</blocks>
+</ObjectPageSubSection>
+</subSections>
+</ObjectPageSection>
+
+
+
+
+
+
+
+
+
+
+
+<ObjectPageSection visible="false" titleUppercase="false" title="Material Characteristics">
+<subSections>
+<ObjectPageSubSection>
+<blocks>
+<m:VBox>
+<f:SimpleForm editable="false" layout="ColumnLayout" columnsM="2" columnsL="3" columnsXL="4">
+<f:content>
+<m:Label text="{i18n>AnodeType}" design="Bold"/>
+<m:Text text="{path:'ANODE_TYPE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>ASMEIndicator}" design="Bold"/>
+<m:Text text="{path:'ASME_INDICATOR',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>BTURating}" design="Bold"/>
+<m:Text text="{path:'BTU',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>CircuitCode}" design="Bold"/>
+<m:Text text="{path:'CIRCUIT_CODE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>GasType}" design="Bold"/>
+<m:Text text="{path:'GAS_TYPE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>NOXMessageText}" design="Bold"/>
+<m:Text text="{path:'NOX_MESSAGE_TEXT',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Phase}" design="Bold"/>
+<m:Text text="{path:'PHASE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>TandPLocation}" design="Bold"/>
+<m:Text text="{path:'T_P_LOCATION',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>TankCapacityRATEDPUBLISHED}" design="Bold"/>
+<m:Text text="{path:'TANK_CAPACITY_RATED_PUBLISHED',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>UnitTotalWattage}" design="Bold"/>
+<m:Text text="{path:'UNIT_TOTAL_WATTAGE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>VentType}" design="Bold"/>
+<m:Text text="{path:'VENT_TYPE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>Voltage}" design="Bold"/>
+<m:Text text="{path:'VOLTAGE',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>WarrantyTank}" design="Bold"/>
+<m:Text text="{path:'WARRANTY_TANK',formatter:'.formatter.formatBlankToNA'}"/>
+<m:Label text="{i18n>ProductH2}" design="Bold"/>
+<m:Text text="{path:'SRP2',formatter:'.formatter.formatBlankToNA'}"/>
+</f:content>
+</f:SimpleForm>
+</m:VBox>
+</blocks>
+</ObjectPageSubSection>
+</subSections>
+</ObjectPageSection>
+</sections>
+</ObjectPageLayout>
+</m:Page>
+</mvc:View>

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ideal_dashboard_srv" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.Links" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="MasterTerritory" EntityType="ideal_dashboard_srv.MasterTerritory"/>
+                <EntitySet Name="MasterSalesOrg" EntityType="ideal_dashboard_srv.MasterSalesOrg"/>
+                <EntitySet Name="MasterEntityCode" EntityType="ideal_dashboard_srv.MasterEntityCode"/>
+                <EntitySet Name="RequestType" EntityType="ideal_dashboard_srv.RequestType"/>
+                <EntitySet Name="RequestRejectedStatus" EntityType="ideal_dashboard_srv.RequestRejectedStatus"/>
+                <EntitySet Name="RequestTypeAllStatus" EntityType="ideal_dashboard_srv.RequestTypeAllStatus"/>
+                <EntitySet Name="TurnAroundTime" EntityType="ideal_dashboard_srv.TurnAroundTime"/>
+                <EntitySet Name="ApprovalPendingCount" EntityType="ideal_dashboard_srv.ApprovalPendingCount"/>
+                <EntitySet Name="Sales_Company_BothCC_SO" EntityType="ideal_dashboard_srv.Sales_Company_BothCC_SO"/>
+                <AssociationSet Name="MasterTerritory_TO_SALES_ORG" Association="ideal_dashboard_srv.MasterTerritory_TO_SALES_ORG">
+                    <End Role="MasterTerritory" EntitySet="MasterTerritory"/>
+                    <End Role="MasterSalesOrg" EntitySet="MasterSalesOrg"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="MasterTerritory">
+                <Key>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="COUNTRY"/>
+                    <PropertyRef Name="REGION"/>
+                    <PropertyRef Name="TERRITORY_CODE"/>
+                </Key>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="REGION" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="TERRITORY_CODE" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="TERRITORY_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <NavigationProperty Name="TO_SALES_ORG" Relationship="ideal_dashboard_srv.MasterTerritory_TO_SALES_ORG" FromRole="MasterTerritory" ToRole="MasterSalesOrg"/>
+            </EntityType>
+            <EntityType Name="MasterSalesOrg">
+                <Key>
+                    <PropertyRef Name="VKORG"/>
+                </Key>
+                <Property Name="VKORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VTEXT" Type="Edm.String" MaxLength="200"/>
+            </EntityType>
+            <EntityType Name="MasterEntityCode">
+                <Key>
+                    <PropertyRef Name="BUKRS"/>
+                </Key>
+                <Property Name="BUKRS" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="BUTXT" Type="Edm.String" MaxLength="50"/>
+                <Property Name="ORT01" Type="Edm.String" MaxLength="25"/>
+                <Property Name="WAERS" Type="Edm.String" MaxLength="5"/>
+            </EntityType>
+            <EntityType Name="RequestType">
+                <Key>
+                    <PropertyRef Name="REQUEST_TYPE"/>
+                    <PropertyRef Name="CODE"/>
+                    <PropertyRef Name="DESCRIPTION"/>
+                    <PropertyRef Name="ENTITY_CODE"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="TERRITORY"/>
+                </Key>
+                <Property Name="REQUEST_TYPE_COUNT" Type="Edm.Int64"/>
+                <Property Name="REQUEST_TYPE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="CODE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="DESCRIPTION" Type="Edm.String" MaxLength="200" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="TERRITORY" Type="Edm.String" MaxLength="50" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="RequestRejectedStatus">
+                <Key>
+                    <PropertyRef Name="STATUS"/>
+                    <PropertyRef Name="CODE"/>
+                    <PropertyRef Name="DESCRIPTION"/>
+                    <PropertyRef Name="ENTITY_CODE"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="TERRITORY"/>
+                </Key>
+                <Property Name="REJECTED_STATUS_COUNT" Type="Edm.Int64"/>
+                <Property Name="STATUS" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="CODE" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="DESCRIPTION" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="TERRITORY" Type="Edm.String" MaxLength="50" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="RequestTypeAllStatus">
+                <Key>
+                    <PropertyRef Name="DESCRIPTION"/>
+                    <PropertyRef Name="STATUS"/>
+                    <PropertyRef Name="ENTITY_CODE"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="TERRITORY"/>
+                </Key>
+                <Property Name="DESCRIPTION" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="COUNT" Type="Edm.Int64"/>
+                <Property Name="REQUEST_NO" Type="Edm.Int64"/>
+                <Property Name="STATUS" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="TERRITORY" Type="Edm.String" MaxLength="50" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="TurnAroundTime">
+                <Key>
+                    <PropertyRef Name="EVENT_TYPE"/>
+                    <PropertyRef Name="AVG_TAT_MINUTES"/>
+                </Key>
+                <Property Name="EVENT_TYPE" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="AVG_TAT_MINUTES" Type="Edm.Decimal" Precision="29" Scale="9" Nullable="false"/>
+                <Property Name="AVG_TAT_HOURS" Type="Edm.Decimal" Precision="31" Scale="11"/>
+                <Property Name="AVG_TAT_DAYS" Type="Edm.Decimal" Precision="32" Scale="12"/>
+            </EntityType>
+            <EntityType Name="ApprovalPendingCount">
+                <Key>
+                    <PropertyRef Name="APPR_PENDING"/>
+                    <PropertyRef Name="STATUS"/>
+                    <PropertyRef Name="ENTITY_CODE"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                </Key>
+                <Property Name="APPR_PENDING" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="REQUEST_NO" Type="Edm.Int64"/>
+                <Property Name="STATUS" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="4" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="Sales_Company_BothCC_SO">
+                <Key>
+                    <PropertyRef Name="ORG_TYPE"/>
+                    <PropertyRef Name="DISPLAY_CODE"/>
+                </Key>
+                <Property Name="ORG_TYPE" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="DISPLAY_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="TOTAL_REQUEST" Type="Edm.Int64" Nullable="false"/>
+            </EntityType>
+            <Association Name="MasterTerritory_TO_SALES_ORG">
+                <End Role="MasterTerritory" Type="ideal_dashboard_srv.MasterTerritory" Multiplicity="*"/>
+                <End Role="MasterSalesOrg" Type="ideal_dashboard_srv.MasterSalesOrg" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="MasterSalesOrg">
+                        <PropertyRef Name="VKORG"/>
+                    </Principal>
+                    <Dependent Role="MasterTerritory">
+                        <PropertyRef Name="SALES_ORG"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Annotations Target="ideal_dashboard_srv.MasterSalesOrg/VKORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Code"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.MasterSalesOrg/VTEXT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/REQUEST_TYPE_COUNT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Request Type Count"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/REQUEST_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Request Type"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Code"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/DESCRIPTION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Description"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Entity Code"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/SALES_ORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Sales Organization"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestType/TERRITORY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.label" String="Territory"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/REJECTED_STATUS_COUNT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REJECTED_STATUS_COUNT: REQUEST_NO"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATUS: STATUS"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="CODE: CODE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/DESCRIPTION" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DESCRIPTION: DESCRIPTION"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ENTITY_CODE: ENTITY_CODE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/SALES_ORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SALES_ORG: SALES_ORG"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestRejectedStatus/TERRITORY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="TERRITORY: TERRITORY"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestTypeAllStatus/REQUEST_NO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REQUEST_NO: REQUEST_NO"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestTypeAllStatus/STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATUS: STATUS"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestTypeAllStatus/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ENTITY_CODE: ENTITY_CODE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestTypeAllStatus/SALES_ORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SALES_ORG: SALES_ORG"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.RequestTypeAllStatus/TERRITORY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="TERRITORY: TERRITORY"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.TurnAroundTime/EVENT_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="EVENT_TYPE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.TurnAroundTime/AVG_TAT_MINUTES" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="AVG_TAT_MINUTES"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.TurnAroundTime/AVG_TAT_HOURS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="AVG_TAT_HOURS"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.TurnAroundTime/AVG_TAT_DAYS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="AVG_TAT_DAYS"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.ApprovalPendingCount/APPR_PENDING" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="APPR_PENDING: APPR_PENDING"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.ApprovalPendingCount/REQUEST_NO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="REQUEST_NO: REQUEST_NO"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.ApprovalPendingCount/STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="STATUS: STATUS"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.ApprovalPendingCount/ENTITY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ENTITY_CODE: ENTITY_CODE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.ApprovalPendingCount/SALES_ORG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="SALES_ORG: SALES_ORG"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.Sales_Company_BothCC_SO/ORG_TYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="ORG_TYPE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.Sales_Company_BothCC_SO/DISPLAY_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="DISPLAY_CODE"/>
+            </Annotations>
+            <Annotations Target="ideal_dashboard_srv.Sales_Company_BothCC_SO/TOTAL_REQUEST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="TOTAL_REQUEST"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

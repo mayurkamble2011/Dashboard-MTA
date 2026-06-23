@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="ideal_customer_lookup_srv" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Customers" EntityType="ideal_customer_lookup_srv.Customers">
+                    <NavigationPropertyBinding Path="TO_EMAILS" Target="CustomerDataEmail"/>
+                    <NavigationPropertyBinding Path="TO_SALES_ORG" Target="CustomerDataSalesOrg"/>
+                    <NavigationPropertyBinding Path="TO_COUNTRY" Target="MasterCountry"/>
+                    <NavigationPropertyBinding Path="TO_REGION" Target="MasterRegion"/>
+                    <NavigationPropertyBinding Path="TO_SALES_ORG_DESC" Target="MasterUserSalesOrgDetail"/>
+                    <NavigationPropertyBinding Path="TO_COMPANY_CODE" Target="MasterIdealUserEntity"/>
+                    <NavigationPropertyBinding Path="TO_DISTRIBUTION_CHANNEL" Target="MasterDistributionChannel"/>
+                    <NavigationPropertyBinding Path="TO_DIVISION" Target="MasterUserDivisionDetail"/>
+                    <NavigationPropertyBinding Path="TO_TERRITORIES" Target="MasterUserTerritoriesDetail"/>
+                    <NavigationPropertyBinding Path="TO_SALES_OFFICE" Target="MasterUserSalesOfcDetail"/>
+                </EntitySet>
+                <EntitySet Name="CustomerData" EntityType="ideal_customer_lookup_srv.CustomerData">
+                    <NavigationPropertyBinding Path="TO_EMAILS" Target="CustomerDataEmail"/>
+                    <NavigationPropertyBinding Path="TO_SALES_ORG" Target="CustomerDataSalesOrg"/>
+                </EntitySet>
+                <EntitySet Name="CustomerDataEmail" EntityType="ideal_customer_lookup_srv.CustomerDataEmail">
+                    <NavigationPropertyBinding Path="TO_CUSTOMER" Target="VH_CustomerData"/>
+                </EntitySet>
+                <EntitySet Name="CustomerDataSalesOrg" EntityType="ideal_customer_lookup_srv.CustomerDataSalesOrg">
+                    <NavigationPropertyBinding Path="TO_CUSTOMER" Target="VH_CustomerData"/>
+                </EntitySet>
+                <EntitySet Name="VH_CustomerData" EntityType="ideal_customer_lookup_srv.VH_CustomerData"/>
+                <EntitySet Name="VH_Customers" EntityType="ideal_customer_lookup_srv.VH_Customers"/>
+                <EntitySet Name="MasterPostalCode" EntityType="ideal_customer_lookup_srv.MasterPostalCode"/>
+                <EntitySet Name="MasterUserSalesOrgDetail" EntityType="ideal_customer_lookup_srv.MasterUserSalesOrgDetail"/>
+                <EntitySet Name="MasterRegion" EntityType="ideal_customer_lookup_srv.MasterRegion"/>
+                <EntitySet Name="MasterCountry" EntityType="ideal_customer_lookup_srv.MasterCountry"/>
+                <EntitySet Name="MasterIdealUserEntity" EntityType="ideal_customer_lookup_srv.MasterIdealUserEntity"/>
+                <EntitySet Name="MasterDistributionChannel" EntityType="ideal_customer_lookup_srv.MasterDistributionChannel"/>
+                <EntitySet Name="MasterUserDivisionDetail" EntityType="ideal_customer_lookup_srv.MasterUserDivisionDetail"/>
+                <EntitySet Name="MasterUserSalesOfcDetail" EntityType="ideal_customer_lookup_srv.MasterUserSalesOfcDetail"/>
+                <EntitySet Name="MasterUserTerritoriesDetail" EntityType="ideal_customer_lookup_srv.MasterUserTerritoriesDetail"/>
+                <FunctionImport Name="checkServiceAvailability" Function="ideal_customer_lookup_srv.checkServiceAvailability"/>
+                <FunctionImport Name="checkMaintenanceStatus" Function="ideal_customer_lookup_srv.checkMaintenanceStatus"/>
+            </EntityContainer>
+            <EntityType Name="Customers">
+                <Key>
+                    <PropertyRef Name="CUSTOMER_NO"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                </Key>
+                <Property Name="CUSTOMER_NO" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CUSTOMER_DESC" Type="Edm.String" MaxLength="80"/>
+                <Property Name="CITY" Type="Edm.String" MaxLength="40"/>
+                <Property Name="DISTRICT" Type="Edm.String" MaxLength="40"/>
+                <Property Name="STATE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="LAND1" Type="Edm.String" MaxLength="3"/>
+                <Property Name="POSTAL_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="STREET" Type="Edm.String" MaxLength="80"/>
+                <Property Name="PHONE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CUSTOMER_GRP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CUSTOMER_GRP_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="DIST_CHAN" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DIVISION" Type="Edm.String" MaxLength="2"/>
+                <Property Name="SALES_OFC" Type="Edm.String" MaxLength="4"/>
+                <Property Name="CURRENCY" Type="Edm.String" MaxLength="5"/>
+                <Property Name="INCOTERM1" Type="Edm.String" MaxLength="10"/>
+                <Property Name="INCOTERM2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PAYMENT_TERM" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PAYMENT_TERM_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="CUSTOMER_GRP_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="KDGRP_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="100"/>
+                <Property Name="IS_DEFAULT_EMAIL" Type="Edm.Boolean"/>
+                <Property Name="TERRITORY" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="FROM_DATE" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="TO_DATE" Type="Edm.String" MaxLength="5000"/>
+                <NavigationProperty Name="TO_EMAILS" Type="Collection(ideal_customer_lookup_srv.CustomerDataEmail)">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_SALES_ORG" Type="Collection(ideal_customer_lookup_srv.CustomerDataSalesOrg)">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_COUNTRY" Type="ideal_customer_lookup_srv.MasterCountry">
+                    <ReferentialConstraint Property="LAND1" ReferencedProperty="LAND1"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_REGION" Type="ideal_customer_lookup_srv.MasterRegion">
+                    <ReferentialConstraint Property="STATE" ReferencedProperty="BLAND"/>
+                    <ReferentialConstraint Property="LAND1" ReferencedProperty="LAND1"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_SALES_ORG_DESC" Type="ideal_customer_lookup_srv.MasterUserSalesOrgDetail">
+                    <ReferentialConstraint Property="SALES_ORG" ReferencedProperty="SALES_ORG_CODE"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_COMPANY_CODE" Type="ideal_customer_lookup_srv.MasterIdealUserEntity">
+                    <ReferentialConstraint Property="ENTITY_CODE" ReferencedProperty="ENTITY_CODE"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_DISTRIBUTION_CHANNEL" Type="ideal_customer_lookup_srv.MasterDistributionChannel">
+                    <ReferentialConstraint Property="DIST_CHAN" ReferencedProperty="CODE"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_DIVISION" Type="ideal_customer_lookup_srv.MasterUserDivisionDetail">
+                    <ReferentialConstraint Property="DIVISION" ReferencedProperty="DIVISION_CODE"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_TERRITORIES" Type="ideal_customer_lookup_srv.MasterUserTerritoriesDetail"/>
+                <NavigationProperty Name="TO_SALES_OFFICE" Type="ideal_customer_lookup_srv.MasterUserSalesOfcDetail">
+                    <ReferentialConstraint Property="SALES_OFC" ReferencedProperty="SALES_OFC_CODE"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="CustomerData">
+                <Key>
+                    <PropertyRef Name="KUNNR"/>
+                </Key>
+                <Property Name="KUNNR" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="NAME1" Type="Edm.String" MaxLength="80"/>
+                <Property Name="NAME2" Type="Edm.String" MaxLength="80"/>
+                <Property Name="LAND1" Type="Edm.String" MaxLength="3"/>
+                <Property Name="LOEVM" Type="Edm.Boolean"/>
+                <Property Name="CITY1" Type="Edm.String" MaxLength="40"/>
+                <Property Name="CITY2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="POSTAL_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="STREET" Type="Edm.String" MaxLength="80"/>
+                <Property Name="PHONE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CUSTOMER_GRP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CUSTOMER_GRP_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REGIO" Type="Edm.String" MaxLength="10"/>
+                <Property Name="TIME_ZONE" Type="Edm.String" MaxLength="10"/>
+                <NavigationProperty Name="TO_EMAILS" Type="Collection(ideal_customer_lookup_srv.CustomerDataEmail)">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="TO_SALES_ORG" Type="Collection(ideal_customer_lookup_srv.CustomerDataSalesOrg)">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="CustomerDataEmail">
+                <Key>
+                    <PropertyRef Name="KUNNR"/>
+                    <PropertyRef Name="PARTNER_NO"/>
+                    <PropertyRef Name="ADDRNUMBER"/>
+                    <PropertyRef Name="IS_DEFAULT"/>
+                    <PropertyRef Name="EMAIL"/>
+                </Key>
+                <Property Name="KUNNR" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="PARTNER_NO" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="ADDRNUMBER" Type="Edm.String" Nullable="false"/>
+                <Property Name="IS_DEFAULT" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <NavigationProperty Name="TO_CUSTOMER" Type="ideal_customer_lookup_srv.VH_CustomerData">
+                    <ReferentialConstraint Property="KUNNR" ReferencedProperty="KUNNR"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="CustomerDataSalesOrg">
+                <Key>
+                    <PropertyRef Name="KUNNR"/>
+                    <PropertyRef Name="VKORG"/>
+                    <PropertyRef Name="VTWEG"/>
+                    <PropertyRef Name="SPART"/>
+                </Key>
+                <Property Name="KUNNR" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VKORG" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="VTWEG" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="SPART" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="SALES_OFF" Type="Edm.String" MaxLength="4"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="TERRITORY" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CURRENCY" Type="Edm.String" MaxLength="5"/>
+                <Property Name="INCOTERM1" Type="Edm.String" MaxLength="10"/>
+                <Property Name="INCOTERM2" Type="Edm.String" MaxLength="40"/>
+                <Property Name="PAYMENT_TERM" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PAYMENT_TERM_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="KDGRP_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="KDGRP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="FROM_DATE" Type="Edm.String"/>
+                <Property Name="TO_DATE" Type="Edm.String"/>
+                <Property Name="CREATED_BY" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CREATED_ON" Type="Edm.String"/>
+                <Property Name="CHANGES_BY" Type="Edm.String" MaxLength="20"/>
+                <Property Name="CHANGED_DATE" Type="Edm.String"/>
+                <NavigationProperty Name="TO_CUSTOMER" Type="ideal_customer_lookup_srv.VH_CustomerData">
+                    <ReferentialConstraint Property="KUNNR" ReferencedProperty="KUNNR"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="VH_CustomerData">
+                <Key>
+                    <PropertyRef Name="KUNNR"/>
+                </Key>
+                <Property Name="KUNNR" Type="Edm.String" MaxLength="10" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="VH_Customers">
+                <Key>
+                    <PropertyRef Name="CUSTOMER_NO"/>
+                </Key>
+                <Property Name="CUSTOMER_NO" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="CUSTOMER_DESC" Type="Edm.String" MaxLength="80"/>
+            </EntityType>
+            <EntityType Name="MasterPostalCode">
+                <Key>
+                    <PropertyRef Name="POSTAL_CODE"/>
+                </Key>
+                <Property Name="POSTAL_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="MasterUserSalesOrgDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="SALES_ORG_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="SALES_ORG_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="SALES_ORG_DESC" Type="Edm.String" MaxLength="150"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="SalesOrg" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="MasterRegion">
+                <Key>
+                    <PropertyRef Name="LAND1"/>
+                    <PropertyRef Name="BLAND"/>
+                    <PropertyRef Name="BEZEI"/>
+                </Key>
+                <Property Name="LAND1" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="BLAND" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="BEZEI" Type="Edm.String" MaxLength="20" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="MasterCountry">
+                <Key>
+                    <PropertyRef Name="LAND1"/>
+                    <PropertyRef Name="LANDX"/>
+                    <PropertyRef Name="NATIO"/>
+                </Key>
+                <Property Name="LAND1" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="LANDX" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="NATIO" Type="Edm.String" MaxLength="25" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="MasterIdealUserEntity">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="USER_ROLE"/>
+                    <PropertyRef Name="ENTITY_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="USER_ROLE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="ENTITY_CODE" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="ENTITY_DESC" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="MasterDistributionChannel">
+                <Key>
+                    <PropertyRef Name="CODE"/>
+                    <PropertyRef Name="DESC"/>
+                </Key>
+                <Property Name="CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="DESC" Type="Edm.String" MaxLength="100" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="MasterUserDivisionDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="DIVISION_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="DIVISION_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="DIVISION_DESC" Type="Edm.String" MaxLength="150"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Division" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="MasterUserSalesOfcDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="SALES_ORG_CODE"/>
+                    <PropertyRef Name="DIV_CODE"/>
+                    <PropertyRef Name="SALES_OFC_CODE"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="SALES_ORG_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="DIST_CHANNEL_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DIV_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="SALES_OFC_CODE" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="SALES_OFC_DESC" Type="Edm.String" MaxLength="150"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="SalesOfc" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="MasterUserTerritoriesDetail">
+                <Key>
+                    <PropertyRef Name="USER_ID"/>
+                    <PropertyRef Name="SALES_ORG"/>
+                    <PropertyRef Name="COUNTRY"/>
+                    <PropertyRef Name="REGION"/>
+                </Key>
+                <Property Name="USER_ID" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="SALES_ORG" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="COUNTRY" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="REGION" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="TERRITORIES_CODE" Type="Edm.String" MaxLength="100"/>
+                <Property Name="EMAIL" Type="Edm.String" MaxLength="150"/>
+                <Property Name="TERRITORIES_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANG" Type="Edm.String" MaxLength="2"/>
+                <Property Name="Territories" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="return_ideal_customer_lookup_srv_checkMaintenanceStatus">
+                <Property Name="MAINTENANCE_ID" Type="Edm.Guid"/>
+                <Property Name="TITLE" Type="Edm.String"/>
+                <Property Name="DESCRIPTION" Type="Edm.String"/>
+                <Property Name="IS_ACTIVE" Type="Edm.Boolean"/>
+                <Property Name="START_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="END_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="ITEMS" Type="Edm.String"/>
+            </ComplexType>
+            <Function Name="checkServiceAvailability" IsBound="false" IsComposable="false">
+                <Parameter Name="cloudSrv" Type="Edm.Boolean"/>
+                <Parameter Name="onPremiseSrv" Type="Edm.Boolean"/>
+                <ReturnType Type="Collection(Edm.String)" Nullable="true"/>
+            </Function>
+            <Function Name="checkMaintenanceStatus" IsBound="false" IsComposable="false">
+                <ReturnType Type="ideal_customer_lookup_srv.return_ideal_customer_lookup_srv_checkMaintenanceStatus"/>
+            </Function>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CUSTOMER_NO">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Customer"/>
+                        <PropertyValue Property="CollectionPath" String="VH_Customers"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CUSTOMER_NO"/>
+                                    <PropertyValue Property="ValueListProperty" String="CUSTOMER_NO"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterOut">
+                                    <PropertyValue Property="ValueListProperty" String="CUSTOMER_DESC"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Customer No."/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CUSTOMER_DESC">
+                <Annotation Term="Common.Label" String="Customer Description"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CITY">
+                <Annotation Term="Common.Label" String="City"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/DISTRICT">
+                <Annotation Term="Common.Label" String="District"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/STATE">
+                <Annotation Term="Common.Label" String="State"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/LAND1">
+                <Annotation Term="Common.Label" String="Country"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/POSTAL_CODE">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Postal Code"/>
+                        <PropertyValue Property="CollectionPath" String="MasterPostalCode"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="POSTAL_CODE"/>
+                                    <PropertyValue Property="ValueListProperty" String="POSTAL_CODE"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Postal Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/STREET">
+                <Annotation Term="Common.Label" String="Street"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/PHONE">
+                <Annotation Term="Common.Label" String="Phone"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CUSTOMER_GRP">
+                <Annotation Term="Common.Label" String="Customer Group"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CUSTOMER_GRP_DESC">
+                <Annotation Term="Common.Label" String="Customer Group Description"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/SALES_ORG">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Sales Organization"/>
+                        <PropertyValue Property="CollectionPath" String="MasterUserSalesOrgDetail"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SALES_ORG"/>
+                                    <PropertyValue Property="ValueListProperty" String="SALES_ORG_CODE"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterOut">
+                                    <PropertyValue Property="ValueListProperty" String="SALES_ORG_DESC"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="ValueListProperty" String="SALES_ORG_DESC"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.Label" String="Sales Organization"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/DIST_CHAN">
+                <Annotation Term="Common.Label" String="Distribution Channel"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/DIVISION">
+                <Annotation Term="Common.Label" String="Division"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/SALES_OFC">
+                <Annotation Term="Common.Label" String="Sales Office"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CURRENCY">
+                <Annotation Term="Common.Label" String="Currency"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/INCOTERM1">
+                <Annotation Term="Common.Label" String="Incoterm 1"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/INCOTERM2">
+                <Annotation Term="Common.Label" String="Incoterm 2"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/PAYMENT_TERM">
+                <Annotation Term="Common.Label" String="Payment Term"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/PAYMENT_TERM_DESC">
+                <Annotation Term="Common.Label" String="Payment Term Description"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/CUSTOMER_GRP_CODE">
+                <Annotation Term="Common.Label" String="Customer Group Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/KDGRP_DESC">
+                <Annotation Term="Common.Label" String="Price Group"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/EMAIL">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/IS_DEFAULT_EMAIL">
+                <Annotation Term="Common.Label" String="Email Flag"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/TERRITORY">
+                <Annotation Term="Common.Label" String="Territory"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/ENTITY_CODE">
+                <Annotation Term="Common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/FROM_DATE">
+                <Annotation Term="Common.Label" String="From Date"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.Customers/TO_DATE">
+                <Annotation Term="Common.Label" String="To Date"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.CustomerData/KUNNR">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Customer No."/>
+                        <PropertyValue Property="CollectionPath" String="VH_CustomerData"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="KUNNR"/>
+                                    <PropertyValue Property="ValueListProperty" String="KUNNR"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.CustomerData/LAND1">
+                <Annotation Term="Common.Filter">
+                    <Record>
+                        <PropertyValue Property="SelectionType" EnumMember="Common.FilterType/SINGLE"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueList">
+                    <Record Type="Common.ValueListType">
+                        <PropertyValue Property="Label" String="Select Customer No."/>
+                        <PropertyValue Property="CollectionPath" String="MasterCountry"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="LAND1"/>
+                                    <PropertyValue Property="ValueListProperty" String="LAND1"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterOut">
+                                    <PropertyValue Property="ValueListProperty" String="LANDX"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="ValueListProperty" String="LANDX"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.VH_Customers/CUSTOMER_NO">
+                <Annotation Term="Common.Label" String="Customer No."/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.VH_Customers/CUSTOMER_DESC">
+                <Annotation Term="Common.Label" String="Customer Description"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOrgDetail/USER_ID">
+                <Annotation Term="Common.Label" String="User ID"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOrgDetail/SALES_ORG_CODE">
+                <Annotation Term="Common.Label" String="Sales Organization Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOrgDetail/EMAIL">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOrgDetail/SALES_ORG_DESC">
+                <Annotation Term="Common.Label" String="Sales Organization Description"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOrgDetail/LANG">
+                <Annotation Term="Common.Label" String="Language Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOrgDetail/SalesOrg">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterIdealUserEntity/ENTITY_CODE">
+                <Annotation Term="Common.Label" String="Company Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterIdealUserEntity/ENTITY_DESC">
+                <Annotation Term="Common.Label" String="Company Name"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterDistributionChannel/CODE">
+                <Annotation Term="Common.Label" String="Distribution Channel Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterDistributionChannel/DESC">
+                <Annotation Term="Common.Label" String="Distribution Channel"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserDivisionDetail/USER_ID">
+                <Annotation Term="Common.Label" String="User ID"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserDivisionDetail/DIVISION_CODE">
+                <Annotation Term="Common.Label" String="Division"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserDivisionDetail/EMAIL">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserDivisionDetail/DIVISION_DESC">
+                <Annotation Term="Common.Label" String="Division Desc"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserDivisionDetail/Division">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/USER_ID">
+                <Annotation Term="Common.Label" String="User ID"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/SALES_ORG_CODE">
+                <Annotation Term="Common.Label" String="Sales Organization Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/DIST_CHANNEL_CODE">
+                <Annotation Term="Common.Label" String="Dist Channel Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/DIV_CODE">
+                <Annotation Term="Common.Label" String="Division Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/SALES_OFC_CODE">
+                <Annotation Term="Common.Label" String="Sales Office Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/EMAIL">
+                <Annotation Term="Common.Label" String="Email"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/SALES_OFC_DESC">
+                <Annotation Term="Common.Label" String="Sales Office Description"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/LANG">
+                <Annotation Term="Common.Label" String="Language Code"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserSalesOfcDetail/SalesOfc">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.MasterUserTerritoriesDetail/Territories">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.checkServiceAvailability(Edm.Boolean,Edm.Boolean)/cloudSrv">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ideal_customer_lookup_srv.checkServiceAvailability(Edm.Boolean,Edm.Boolean)/onPremiseSrv">
+                <Annotation Term="Core.OptionalParameter">
+                    <Record Type="Core.OptionalParameterType"/>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

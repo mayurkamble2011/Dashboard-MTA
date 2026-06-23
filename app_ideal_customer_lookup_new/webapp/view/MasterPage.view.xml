@@ -1,0 +1,441 @@
+<mvc:View
+    controllerName="com.ibs.ideal.appidealcustomerlookupnew.controller.MasterPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:smartfield="sap.ui.comp.smartfield"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    height="100%"
+>
+    <Page
+        title=""
+        showHeader="false"
+    >
+        <VBox>
+            <smartFilterBar:SmartFilterBar
+                id="userSmartFilterBar"
+                entitySet="Customers"
+                showFilterConfiguration="true"
+                persistencyKey="UserFilterBarPersistency"
+                enableBasicSearch="true"
+                showClearOnFB="true"
+                showRestoreButton="false"
+                showGoButton="true"
+                showClearButton="true"
+                clear="onClear"
+                useToolbar="true"
+                
+            >
+                <smartFilterBar:controlConfiguration>
+                    <!-- CUSTOMER_NO -->
+                    <smartFilterBar:ControlConfiguration
+                        key="CUSTOMER_NO"
+                        label="Customer No"
+                        groupId="_BASIC"
+                        index="0"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idCustomerNoSmartField"
+                                value="{CUSTOMER_NO}"
+                                placeholder="Select Customer No"
+                                entitySet="Customers"
+                                valueListChanged="onValueListChanged"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+
+                    <!-- CUSTOMER_DESC -->
+                    <!-- <smartFilterBar:ControlConfiguration
+                        key="CUSTOMER_DESC"
+                        label="Customer Name"
+                        groupId="_BASIC"
+                        index="1"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idCustomerDescSmartField"
+                                value="{CUSTOMER_DESC}"
+                                placeholder="Select Customer Name"
+                                entitySet="Customers"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration> -->
+
+                    <!-- CUSTOMER_GRP -->
+                    <!-- <smartFilterBar:ControlConfiguration
+                        key="CUSTOMER_GRP"
+                        label="Customer Group"
+                        groupId="_BASIC"
+                        index="2"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idCustomerGrpSmartField"
+                                value="{CUSTOMER_GRP}"
+                                placeholder="Select Customer Group"
+                                entitySet="Customers"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration> -->
+
+                  
+
+                    <!-- CUSTOMER_DESC (FIXED - ComboBox) -->
+                    <!-- <smartFilterBar:ControlConfiguration
+                        key="CUSTOMER_DESC"
+                        label="Customer Name"
+                        groupId="_BASIC"
+                        index="1"
+                    >
+                        <smartFilterBar:customControl>
+                            <MultiComboBox
+                                id="idCustomerDesc"
+                                items="{UniqueModel>/CUSTOMER_DESC}"
+                                showSecondaryValues="true"
+                                placeholder="Select Customer Name"
+                            >
+                                <core:ListItem
+                                    key="{UniqueModel>value}"
+                                    text="{UniqueModel>value}"
+                                />
+                            </MultiComboBox>
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration> -->
+
+                    <!-- CUSTOMER_GRP -->
+                    <smartFilterBar:ControlConfiguration
+                        key="CUSTOMER_GRP"
+                        label="Customer Group"
+                        groupId="_BASIC"
+                        index="2"
+                    >
+                        <smartFilterBar:customControl>
+                            <MultiComboBox
+                                id="idCustomerGrpCombo"
+                                items="{UniqueModel>/CUSTOMER_GRP}"
+                                showSecondaryValues="true"
+                                placeholder="Select Customer Group"
+                            >
+                                <core:ListItem
+                                    key="{UniqueModel>value}"
+                                    text="{UniqueModel>value}"
+                                />
+                            </MultiComboBox>
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+
+                    <!-- <smartFilterBar:ControlConfiguration
+                        key="KDGRP"
+                        label="{i18n>CUSTOMERPRICEGROUP}"
+                        groupId="_BASIC"
+                        index="3"
+                    >
+                        <smartFilterBar:customControl>
+                            <MultiComboBox
+                                showSelectAll="true"
+                                showSecondaryValues="true"
+                                id="idPriceGroupComboBoxLookUp"
+                                placeholder="{i18n>SELECTCUSTOMERPRICEGROUP}"
+                                items="{UniqueModel>/KDGRP_DESC}"
+                            >
+                                <core:ListItem
+                                    key="{UniqueModel>value}"
+                                    text="{UniqueModel>value}"
+                                />
+                            </MultiComboBox>
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration> -->
+
+                    <!-- LAND1 -->
+                    <smartFilterBar:ControlConfiguration
+                        key="LAND1"
+                        label="Country"
+                        groupId="_BASIC"
+                        index="3"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idCountrySmartField"
+                                value="{LAND1}"
+                                placeholder="Select Country"
+                                entitySet="CustomerData"
+                                valueListChanged="onValueListChanged"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+
+                    <!-- <smartFilterBar:ControlConfiguration
+                        key="LAND1"
+                        label="Country"
+                        groupId="_BASIC"
+                        index="4"
+                    >
+                        <smartFilterBar:customControl>
+                            <MultiComboBox
+                                id="idCountryCombo"
+                                items="{CountryModel>/Countries}"
+                                placeholder="Select Country"
+                            >
+                                <core:ListItem
+                                    key="{CountryModel>LAND1}"
+                                    text="{CountryModel>LANDX} ({CountryModel>LAND1})"
+                                />
+                            </MultiComboBox>
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration> -->
+
+                    <!-- POSTAL_CODE -->
+                    <smartFilterBar:ControlConfiguration
+                        key="POSTAL_CODE"
+                        label="Postal Code"
+                        groupId="_BASIC"
+                        index="5"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idPostalSmartField"
+                                value="{POSTAL_CODE}"
+                                placeholder="Select Postal Code"
+                                entitySet="Customers"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+                    <!-- valueListChanged="onValueListChanged" -->
+
+                    <!-- SALES_ORG -->
+                    <smartFilterBar:ControlConfiguration
+                        key="SALES_ORG"
+                        label="Sales Org"
+                        groupId="_BASIC"
+                        index="6"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idSalesOrgSmartField"
+                                value="{SALES_ORG}"
+                                placeholder="Select Sales Org"
+                                entitySet="Customers"
+                                valueListChanged="onValueListChanged"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+                </smartFilterBar:controlConfiguration>
+            </smartFilterBar:SmartFilterBar>
+
+            <smartTable:SmartTable
+                id="idSmartTableCustomerlookup"
+                tableType="ResponsiveTable"
+                entitySet="Customers"
+                smartFilterId="userSmartFilterBar"
+                useExportToExcel="true"
+                useVariantManagement="true"
+                showTablePersonalisation="true"
+                persistencyKey="Standard"
+                enableAutoBinding="true"
+                header="Customers Data"
+                demandPopin="true"            
+                showRowCount="true"
+                enableCopy="false"
+                showPasteButton="false"
+                initiallyVisibleFields="CUSTOMER_NO,CUSTOMER_GRP,STATE,LAND1,POSTAL_CODE,SALES_ORG,ENTITY_CODE,TERRITORY"
+                requestAtLeastFields="CUSTOMER_NO,CUSTOMER_DESC,CUSTOMER_GRP,CITY,STATE,LAND1,POSTAL_CODE,SALES_ORG,ENTITY_CODE,TERRITORY"
+                class="sapUiResponsiveContentPadding"
+                beforeRebindTable="onBeforeRebindTable"
+                initialise="onSmartTableInitialise"
+                
+            >
+                <Table
+                    sticky="ColumnHeaders"
+                    growing="true"
+                    growingThreshold="50"
+                    growingScrollToLoad="true"
+                    mode="SingleSelectMaster"
+                    selectionChange="onitempress"
+                    updateFinished="onTableUpdateFinished"
+                    autoPopinMode="true"
+                >
+                    <columns>
+                        <!-- Customer No -->
+                        <Column
+                            width="14rem"
+                            hAlign="Begin"
+                        >
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"CUSTOMER_NO","leadingProperty":"CUSTOMER_NO","columnIndex":"0"}'
+                                />
+                            </customData>
+                            <Text text="Customer No" />
+                        </Column>
+
+                        <!-- Customer Group -->
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"CUSTOMER_GRP","leadingProperty":"CUSTOMER_GRP","columnIndex":"2"}'
+                                />
+                            </customData>
+                            <Text text="Customer Group" />
+                        </Column>
+
+                        <!-- Customer Price Group -->
+                        <!-- <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"KDGRP_DESC","leadingProperty":"KDGRP_DESC","columnIndex":"3"}'
+                                />
+                            </customData>
+                            <Text text="Customer Price Group" />
+                        </Column> -->
+
+                        <!-- Country -->
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"LAND1","leadingProperty":"LAND1","columnIndex":"4"}'
+                                />
+                            </customData>
+                            <Text text="Country" />
+                        </Column>
+
+                        <!-- State -->
+                        <Column width="8rem">
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"STATE","leadingProperty":"STATE","columnIndex":"5"}'
+                                />
+                            </customData>
+                            <Text text="State" />
+                        </Column>
+
+                        <!-- Sales Organization -->
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"SALES_ORG","leadingProperty":"SALES_ORG","columnIndex":"6"}'
+                                />
+                            </customData>
+                            <Text text="Sales Organization" />
+                        </Column>
+
+                        <!-- Entity Code -->
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"ENTITY_CODE","leadingProperty":"ENTITY_CODE","columnIndex":"7"}'
+                                />
+                            </customData>
+                            <Text text="Entity Code" />
+                        </Column>
+
+                        <!-- Territory -->
+                        <Column width="10rem">
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"TERRITORY","leadingProperty":"TERRITORY","columnIndex":"8"}'
+                                />
+                            </customData>
+                            <Text text="Territory" />
+                        </Column>
+
+                        <!-- Postal Code -->
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"POSTAL_CODE","leadingProperty":"POSTAL_CODE","columnIndex":"9"}'
+                                />
+                            </customData>
+                            <Text text="Postal Code" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press="onitempress"
+                        >
+                            <cells>
+                                <Text text="{CUSTOMER_DESC} ({CUSTOMER_NO})" />
+                                <!-- Customer Group -->
+                                <Text
+                                    text="{path:'CUSTOMER_GRP', formatter:'.formatter.formatBlankToNA'}"
+                                />
+
+                                <!-- Price Group -->
+                                <!-- <Text
+                                    text="{path:'KDGRP_DESC', formatter:'.formatter.formatBlankToNA'}"
+                                /> -->
+
+                                <!-- Country -->
+                                <Text
+                                    text="{
+                    parts:[
+                        {path:'TO_COUNTRY/LANDX'},
+                        {path:'TO_COUNTRY/LAND1'}
+                    ],
+                    formatter:'.formatter.formatCodeDesc'
+                }"
+                                />
+
+                                <!-- Region -->
+                                <Text
+                                    text="{
+                    parts:[
+                        {path:'TO_REGION/BEZEI'},
+                        {path:'TO_REGION/BLAND'}
+                    ],
+                    formatter:'.formatter.formatCodeDesc'
+                }"
+                                />
+
+                                <!-- Sales Org -->
+                                <Text
+                                    text="{
+                    parts:[
+                        {path:'TO_SALES_ORG_DESC/SALES_ORG_DESC'},
+                        {path:'TO_SALES_ORG_DESC/SALES_ORG_CODE'}
+                    ],
+                    formatter:'.formatter.formatCodeDesc'
+                }"
+                                />
+
+                                <!-- Company Code -->
+                                <Text
+                                    text="{
+                    parts:[
+                        {path:'TO_COMPANY_CODE/ENTITY_DESC'},
+                        {path:'TO_COMPANY_CODE/ENTITY_CODE'}
+                    ],
+                    formatter:'.formatter.formatCodeDesc'
+                }"
+                                />
+                                <!-- Territory -->
+                                <Text
+                                    text="{
+                    parts:[
+                        {path:'TO_TERRITORIES/TERRITORIES_DESC'},
+                        {path:'TO_TERRITORIES/TERRITORIES_CODE'}
+                    ],
+                    formatter:'.formatter.formatCodeDesc'
+                }"
+                                />
+                                <!-- Postal Code -->
+                                <Text text="{POSTAL_CODE}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </smartTable:SmartTable>
+        </VBox>
+    </Page>
+</mvc:View>

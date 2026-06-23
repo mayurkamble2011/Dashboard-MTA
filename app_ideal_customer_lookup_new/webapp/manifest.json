@@ -1,0 +1,169 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "com.ibs.ideal.appidealcustomerlookupnew",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.26.0",
+      "toolsId": "ec83979f-5f6d-46b0-8396-c7ad1824acb0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v2/ideal-customer-lookup-srv/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "app_ideal_customer_lookup_new-display": {
+          "semanticObject": "customerlookup",
+          "action": "display",
+          "title": "{{app_ideal_customer_lookup_new-display.flpTitle}}",
+          "subTitle": "{{app_ideal_customer_lookup_new-display.flpSubtitle}}",
+          "icon":"sap-icon://group",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.149.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ibs.ideal.appidealcustomerlookupnew.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "Flexiblelayout",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.ibs.ideal.appidealcustomerlookupnew.view",
+        "async": true,
+        "viewPath": "com.ibs.ideal.appidealcustomerlookupnew.view"
+      },
+      "routes": [
+        {
+          "name": "RouteApp",
+          "pattern": "",
+          "target": [
+            "TargetMasterPage"
+          ]
+        },
+        {
+          "name": "RouteMasterPage",
+          "pattern": "",
+          "target": [
+            "TargetMasterPage"
+          ]
+        },
+        {
+          "name": "ServiceMsg",
+          "pattern": "ServiceMsg",
+          "target": [
+            "TargetServicePage"
+          ]
+        },
+        {
+          "name": "DetailPage",
+          "pattern": "DetailPage/{path}",
+          "target": [
+            "DetailPage"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMasterPage": {
+          "id": "MasterPage",
+          "name": "MasterPage"
+        },
+         "TargetServicePage": {
+          "id": "ServiceMsg",
+          "name": "ServiceMsg",
+          "controlAggregation": "midColumnPages",
+          "viewLevel": 1
+        },
+        "DetailPage": {
+          "id": "DetailPage",
+          "name": "DetailPage",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ibs.ideal.appidealcustomerlookupnew.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "ibs_bs_dashboardnew"
+  }
+}

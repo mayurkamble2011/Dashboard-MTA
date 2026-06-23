@@ -1,0 +1,382 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartfield="sap.ui.comp.smartfield"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    controllerName="com.ibs.ideal.appidealmateriallookupnew.controller.MasterPage"
+    height="100%"
+>
+    <Page
+        title=""
+        showHeader="false"
+    >
+        <VBox>
+            <smartFilterBar:SmartFilterBar
+                id="userSmartFilterBar"
+                entitySet="MaterialData"
+                showFilterConfiguration="true"
+                persistencyKey="UserFilterBarPersistency"
+                enableBasicSearch="true"
+                showClearOnFB="true"
+                showRestoreButton="false"
+                showClearButton="true"
+                showGoButton="true"
+                search=".onSearch"
+                useToolbar="true"
+                showAllFilters="true"
+                clear="onClearFilters"
+            >
+                <smartFilterBar:controlConfiguration>
+                    <!-- SALES_ORG -->
+                    <smartFilterBar:ControlConfiguration
+                        key="SALES_ORG"
+                        label="Sales Organization"
+                        groupId="_BASIC"
+                        index="0"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idCustomerNoSmartField"
+                                value="{SALES_ORG}"
+                                placeholder="Sales Organization"
+                                entitySet="MaterialData"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+
+                    <smartFilterBar:ControlConfiguration
+                        key="MATERIAL_NO"
+                        label="Material"
+                        groupId="_BASIC"
+                        index="1"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idMaterialNoSmartField"
+                                value="{MATERIAL_NO}"
+                                placeholder="Material"
+                                entitySet="MaterialData"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+                    <!-- 
+                    <smartFilterBar:ControlConfiguration
+                        key="STATUS"
+                        label="Status"
+                        groupId="_BASIC"
+                        index="2"
+                    >
+                        <smartFilterBar:customControl>
+                            <smartfield:SmartField
+                                id="idStatusSmartField"
+                                value="{STATUS}"
+                                placeholder="Status"
+                                entitySet="MaterialData"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration> -->
+
+                    <smartFilterBar:ControlConfiguration
+                        key="CREATION_DATE"
+                        label="Creation Date"
+                        visibleInAdvancedArea="true"
+                        index="4"
+                    >
+                        <smartFilterBar:customControl>
+                            <DynamicDateRange
+                                id="idCreationOnDate"
+                                standardOptions="DATE,THISWEEK,LASTWEEK,NEXTWEEK,THISMONTH,LASTMONTH,NEXTMONTH,THISQUARTER,LASTQUARTER,NEXTQUARTER,THISYEAR,LASTYEAR,NEXTYEAR,DATERANGE,FROM,TO"
+                                change="onChange"
+                                placeholder="Select Date"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+                </smartFilterBar:controlConfiguration>
+
+                <!-- <smartFilterBar:controlConfiguration>
+<smartFilterBar:ControlConfiguration visible="true" key="SALES_ORG" label="Sales Organization" groupId="_BASIC" index="1">
+<smartFilterBar:customControl>
+<Input type="Text" placeholder="Select Sales Organization" showClearIcon="true" change="onCustomerRefNoChange" id="idCustomerReferenceNoMateriallookup"/>
+</smartFilterBar:customControl>
+</smartFilterBar:ControlConfiguration>
+</smartFilterBar:controlConfiguration> -->
+
+                <!-- <smartFilterBar:controlConfiguration>
+<smartFilterBar:ControlConfiguration visible="false" key="EAN1" label="{i18n>CustomerRefNo}" groupId="_BASIC" index="1">
+<smartFilterBar:customControl>
+<Input type="Text" placeholder="{i18n>placeholdersCustomerRefrenceNumber}" showClearIcon="true" change="onCustomerRefNoChange" id="idCustomerReferenceNoMateriallookup"/>
+</smartFilterBar:customControl>
+</smartFilterBar:ControlConfiguration>
+
+
+<smartFilterBar:ControlConfiguration key="CLASS_ID" label="{i18n>Class}" groupId="_BASIC" index="10">
+<smartFilterBar:customControl>
+<MultiComboBox showSelectAll="true" showSecondaryValues="true" selectionChange="onChangeHierarchy($event, 'Class', 'CLASS_ID')" id="idClassComboBoxMaterialLookUp" placeholder="{i18n>placeholdersSelectClass}" items="{ path: '/MasterProdHierarchy', filters: [{ path: 'PHLEVEL', operator: 'EQ', value1: '1' }] }">
+<core:ListItem key="{PRODUCTHIERARCHY}" text="{DESCRIPTION}" additionalText="{PRODUCTHIERARCHY}"/>
+</MultiComboBox>
+</smartFilterBar:customControl>
+</smartFilterBar:ControlConfiguration>
+<smartFilterBar:ControlConfiguration key="APPL_ID" label="{i18n>Application}" groupId="_BASIC" index="11">
+<smartFilterBar:customControl>
+<MultiComboBox showSelectAll="true" showSecondaryValues="true" selectionChange="onChangeHierarchy($event, 'Application', 'APPL_ID')" id="idApplicationComboBoxMaterialLookUp" placeholder="{i18n>placeholdersSelectApplication}" items="{ path: '/MasterProdHierarchy', filters: [{ path: 'PHLEVEL', operator: 'EQ', value1: '2' }] }">
+<core:ListItem key="{PRODUCTHIERARCHY}" text="{DESCRIPTION}" additionalText="{PRODUCTHIERARCHY}"/>
+</MultiComboBox>
+</smartFilterBar:customControl>
+</smartFilterBar:ControlConfiguration>
+<smartFilterBar:ControlConfiguration key="PWR_ID" label="{i18n>Power}" groupId="_BASIC" index="12">
+<smartFilterBar:customControl>
+<MultiComboBox showSelectAll="true" showSecondaryValues="true" selectionChange="onChangeHierarchy($event, 'Power', 'PWR_ID')" id="idPowerComboBoxMaterialLookUp" placeholder="{i18n>placeholdersSelectPower}" items="{ path: '/MasterProdHierarchy', filters: [{ path: 'PHLEVEL', operator: 'EQ', value1: '3' }] }">
+<core:ListItem key="{PRODUCTHIERARCHY}" text="{DESCRIPTION}" additionalText="{PRODUCTHIERARCHY}"/>
+</MultiComboBox>
+</smartFilterBar:customControl>
+</smartFilterBar:ControlConfiguration>
+
+<smartFilterBar:ControlConfiguration key="ZZBASE_MODEL" label="{i18n>BaseModel}" visibleInAdvancedArea="true" index="4"/>
+<smartFilterBar:ControlConfiguration key="STRG_ID" label="{i18n>Storage}" groupId="_BASIC" index="13">
+<smartFilterBar:customControl>
+<MultiComboBox showSelectAll="true" showSecondaryValues="true" selectionChange="onChangeHierarchy($event, 'Storage', 'STRG_ID')" id="idStorageComboBoxMaterialLookUp" placeholder="{i18n>placeholdersSelectStorage}" items="{ path: '/MasterProdHierarchy', filters: [{ path: 'PHLEVEL', operator: 'EQ', value1: '4' }] }">
+<core:ListItem key="{PRODUCTHIERARCHY}" text="{DESCRIPTION}" additionalText="{PRODUCTHIERARCHY}"/>
+</MultiComboBox>
+</smartFilterBar:customControl>
+</smartFilterBar:ControlConfiguration>
+
+</smartFilterBar:controlConfiguration> -->
+            </smartFilterBar:SmartFilterBar>
+
+            <smartTable:SmartTable
+                id="idSmartTableMateriallookup"
+                tableType="ResponsiveTable"
+                header="Materials"
+                entitySet="MaterialData"
+                smartFilterId="userSmartFilterBar"
+                useExportToExcel="true"
+                showRowCount="true"
+                useVariantManagement="true"
+                persistencyKey="Standard"
+                enableAutoBinding="true"
+                demandPopin="true"
+                enableCopy="false"
+                enableExport="true"
+                showPasteButton="false"
+                 initialise="onSmartTableInitialise"
+                 initiallyVisibleFields="MATERIAL_NO,MATERIAL_STATUS,STATUS,DESTINATION,MATERIAL_DESC,CREATION_DATE,LAST_UPDATE_DATE,MATERIAL_GROUP,MATERIAL_TYPE,DIVISION,PLANT,SALES_ORG,DIST_CHANNEL,ENTITY_CODE,PRAT1,PRAT2"
+                requestAtLeastFields="MATERIAL_NO,MATERIAL_STATUS,STATUS,DESTINATION,MATERIAL_DESC,CREATION_DATE,LAST_UPDATE_DATE,MATERIAL_GROUP,MATERIAL_TYPE,DIVISION,PLANT,SALES_ORG,DIST_CHANNEL,ENTITY_CODE,PRAT1,PRAT2,TO_DIVISION/DIVISION_DESC,TO_DIVISION/DIVISION_CODE,TO_DISTRIBUTION_CHANNEL,TO_COMPANY_CODE,TO_SALES_ORG_DESC,TO_MAT_STATUS,TO_SALESORG"
+                beforeRebindTable="onBeforeRebindTable"
+            >
+                <!-- <smartTable:SmartTable id="idSmartTableMateriallookup" tableType="ResponsiveTable" entitySet="MaterialData" smartFilterId="userSmartFilterBar" useExportToExcel="true" useVariantManagement="true" persistencyKey="Standard" enableAutoBinding="true" header="Materials" demandPopin="true" showRowCount="true" enableCopy="false" showPasteButton="false"   initiallyVisibleFields="MATERIAL_NO,MATERIAL_STATUS,STATUS,DESTINATION,MATERIAL_DESC,CREATION_DATE,LAST_UPDATE_DATE,MATERIAL_GROUP,MATERIAL_TYPE,DIVISION,PLANT,SALES_ORG,DIST_CHANNEL,ENTITY_CODE,PRAT1,PRAT2" class="sapUiResponsiveContentPadding" beforeRebindTable="onBeforeRebindTable"> -->
+                <Table
+                    sticky="ColumnHeaders"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    updateFinished="onTableUpdateFinished"
+                    autoPopinMode="true"
+                >
+                 <!-- growing="true"
+                    growingScrollToLoad="true" -->
+                    <columns>
+                        <Column
+                            hAlign="Begin"
+                            width="15rem"
+                        >
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"MATERIAL_NO","leadingProperty":"MATERIAL_NO"}'
+                                />
+                            </customData>
+                            <Text text="Material" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"MATERIAL_GROUP","leadingProperty":"MATERIAL_GROUP"}'
+                                />
+                            </customData>
+                            <Text text="Material Group" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"MATERIAL_TYPE","leadingProperty":"MATERIAL_TYPE"}'
+                                />
+                            </customData>
+                            <Text text="Material Type" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"MATERIAL_STATUS","leadingProperty":"MATERIAL_STATUS"}'
+                                />
+                            </customData>
+                            <Text text="Material Status" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"DIVISION","leadingProperty":"DIVISION"}'
+                                />
+                            </customData>
+                            <Text text="Division" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"DESTINATION","leadingProperty":"DESTINATION"}'
+                                />
+                            </customData>
+                            <Text text="Destination" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"CREATION_DATE","leadingProperty":"CREATION_DATE","type":"date"}'
+                                />
+                            </customData>
+                            <Text text="Creation Date" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"LAST_UPDATE_DATE","leadingProperty":"LAST_UPDATE_DATE","type":"date"}'
+                                />
+                            </customData>
+                            <Text text="Last Update Date" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"STATUS","leadingProperty":"STATUS"}'
+                                />
+                            </customData>
+                            <Text text="Status" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"PLANT","leadingProperty":"PLANT"}'
+                                />
+                            </customData>
+                            <Text text="Plant" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"SALES_ORG","leadingProperty":"SALES_ORG"}'
+                                />
+                            </customData>
+                            <Text text="Sales Org" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"DIST_CHANNEL","leadingProperty":"DIST_CHANNEL"}'
+                                />
+                            </customData>
+                            <Text text="Distribution Channel" />
+                        </Column>
+
+                        <Column>
+                            <customData>
+                                <core:CustomData
+                                    key="p13nData"
+                                    value='{"columnKey":"ENTITY_CODE","leadingProperty":"ENTITY_CODE"}'
+                                />
+                            </customData>
+                            <Text text="Company" />
+                        </Column>
+                    </columns>
+
+                    
+                    <items>
+                        <ColumnListItem
+                            type="Navigation"
+                            press="onitempress"
+                        >
+                            <cells>
+                                <ObjectIdentifier
+                                    title="{MATERIAL_DESC} ({MATERIAL_NO})"
+                                />
+
+                                <Text text="{MATERIAL_GROUP}" />
+                                <Text text="{MATERIAL_TYPE}" />
+                                <Text text="{MATERIAL_STATUS}" />
+                                <Text
+                                    text="{TO_DIVISION/DIVISION_DESC} ({TO_DIVISION/DIVISION_CODE})"
+                                />
+                                <Text text="{DESTINATION}" />
+                             
+                                <Text
+                                    text="{path:'CREATION_DATE',formatter:'.formatter.formatDateNew'}"
+                                />
+                                <Text
+                                    text="{path:'LAST_UPDATE_DATE',formatter:'.formatter.formatDateNew'}"
+                                />
+
+                                <ObjectStatus
+                                    state="{path:'TO_MAT_STATUS/CODE',formatter:'.formatter.formatStatusType'}"
+                                    text="{TO_MAT_STATUS/DESC}"
+                                    inverted="false"
+                                />
+                                <Text text="{PLANT}" />
+                                <Text
+                                    text="{TO_SALES_ORG_DESC/SALES_ORG_DESC} ({TO_SALES_ORG_DESC/SALES_ORG_CODE})"
+                                />
+                                <Text
+                                    text="{TO_DISTRIBUTION_CHANNEL/DESC} ({TO_DISTRIBUTION_CHANNEL/CODE})"
+                                />
+                                <Text
+                                    text="{TO_COMPANY_CODE/ENTITY_DESC} ({TO_COMPANY_CODE/ENTITY_CODE})"
+                                />
+                     
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </smartTable:SmartTable>
+
+
+            
+        </VBox>
+    </Page>
+</mvc:View>
+<!-- <mvc:View controllerName="com.ibs.ideal.appidealmateriallookup.controller.MasterPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View> -->
+
+
+
+
+
+<!-- <mvc:View controllerName="com.ibs.ideal.appidealmateriallookupnew.controller.MasterPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    </Page>
+</mvc:View> -->

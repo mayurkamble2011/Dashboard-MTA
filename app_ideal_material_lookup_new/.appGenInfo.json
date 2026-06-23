@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Thu Jun 18 2026 05:00:06 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://ibs---cf-account-ibs-joule-gzw656b4-ideal-dealer-portal-db-srv.cfapps.us10.hana.ondemand.com/odata/v2/ideal-material-lookup-srv/",
+    "appName": "app_ideal_material_lookup_new",
+    "appTitle": "Material Lookup",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "com.ibs.ideal",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.149.0",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.26.0",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}
